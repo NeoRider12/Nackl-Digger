@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/NacklDigger-Android-landscape.png" width="860" alt="Tablet in landscape with six wallets, four digging and two S-wallets in standby">
+  <img src="docs/screenshots/NacklDigger-Android-landscape.png" width="860" alt="Tablet in landscape with six wallets, four digging and two in standby; session dots with grey rings for skipped epochs">
 </p>
-<p align="center"><em>Tablet with six wallets: four digging with GPU assist (CPU 11 %, GPU 12 % in the header), two S-wallets waiting for Smart swap · wallet level (Lv.) and boost farm ring (x/5) in every tap row · today's NACKL next to each name (demo values)</em></p>
+<p align="center"><em>Tablet with six wallets: four digging with GPU assist (CPU 11 %, GPU 12 % in the header), two in standby · session dots per wallet (green confirmed, red lost, grey ring skipped) · wallet level (Lv.) in every tap row · today's NACKL next to each name (demo values)</em></p>
 
 > 🖥️ **100 % local – no cloud.** Everything runs on your own phone or tablet: mining, boost claims and MamaBoard upgrades. There is no server or cloud service in between, so nobody else holds your keys or logins – but it uses the **real computing power of your device**: it gets slower for other apps, uses battery and **can get very warm**. Keep it on the charger, out of the sun and without a case, and use the built-in heat protection.
 
@@ -28,6 +28,7 @@
 - 🐝 **2, 4, 6, 8, 10 or 12 wallets on one device** – one tap row per wallet
 - 🚀 **GPU assist** – the graphics chip searches the taps, 20× to 85× faster than one CPU core: ~10 % CPU, a cooler device and far more wallets per device (Tab S7 FE: 8 wallets at hard 21). WebGPU or OpenGL ES – also on Samsung Xclipse and older phones
 - 🤖 **AUTO by default** – a tap every 1.714 s per wallet, evenly spread, every tap visible in the row. Prefer your own finger? Switch the small **AUTO** button off and tap yourself
+- ⏱ **Tap speed** in ⚙ Settings – *Classic* (default, one tap every 1.7 s, about 2 minutes per session) or *Fast* (the GPU taps as fast as it safely can, 70 taps in roughly 15–40 s). Just for fun: measured on two tablets (3 Dec 2026), Fast pays the same per session and gets the same share of credited epochs – no extra NACKL, no loss either; more battery and warmth, taps only with the app in front
 - ⏻ **A real power button per wallet** – a softly breathing red standby light when off, a shimmer in the wallet's colour when on
 - 👀 **Always see what's running** – *root 1/2 · submitting*, *proof 2/2 · submitting*, *premined · ready*, also for the previous session while the next one is already being mined
 - ⚡ **Performance test** in ⚙ Settings – measures CPU and GPU and tells you how many wallets your device can run
@@ -64,7 +65,7 @@
 - 🔒 **Your wallet key never leaves the AN Wallet** – no account, no ads, no tracking
 
 <p align="center">
-  <img src="docs/screenshots/NacklDigger-Android-phone.png" height="460" alt="Phone with four wallets, level and boost ring">
+  <img src="docs/screenshots/NacklDigger-Android-phone.png" height="460" alt="Phone with four wallets, level and session dots">
   <img src="docs/screenshots/NacklDigger-Android-performance-test.png" height="460" alt="Performance test in the settings">
   <img src="docs/screenshots/NacklDigger-Android-background-mode.png" height="460" alt="Background mode setup">
 </p>
@@ -137,18 +138,24 @@
 - Pop-up messages only for things that need you, like a wallet that has to be paired again
 - **Wallet without payouts:** if a wallet's confirmed sessions bring no NACKL, it is not switched off any more – a notice over the wallet with a **Pair again** button shows it, and it disappears by itself as soon as a payout arrives
 - **Taps counted:** if the contract counts fewer taps than were sent (device too slow for this many wallets at the current difficulty), the session dot turns into a **green ring** – run fewer wallets on that device
-- **Session dots** (last epochs): green = confirmed with all 70 taps, **green ring** = confirmed but only part of the taps counted (e.g. 65/70 – the payout is a bit smaller), red = failed. The exact count per epoch is in the wallet window, session table, column *Taps*
-- **Wallet sheet:** *Status – ON/OFF since hh:mm*
+- **Session dots** (last epochs): green = confirmed with all 70 taps, **green ring** = confirmed but only part of the taps counted (e.g. 65/70 – the payout is a bit smaller), red = failed, **grey ring** = skipped – no session at all in that epoch because the one before landed late, in the next epoch (the price of late root/proof, see above). The exact count per epoch is in the wallet window, session table, column *Taps*
+- **Wallet sheet:** *Status – ON/OFF since hh:mm*, *Taps today* and **Taps yesterday** (the previous 24-h day)
 - **Device overloaded:** if the app freezes several times for seconds (too many wallets for the device, little memory), a hint under the header says so, with a **Performance test** button – or **Restart app** if multi-core stopped
 
 <p align="center">
   <img src="docs/screenshots/NacklDigger-Android-portrait.png" height="520" alt="Tablet in portrait with six wallets">
-  <img src="docs/screenshots/NacklDigger-Android-wallet-sheet.png" height="520" alt="Wallet sheet with level, Smart values and Boost · Popit Game">
+  <img src="docs/screenshots/NacklDigger-Android-wallet-sheet.png" height="520" alt="Wallet sheet with level, today's and yesterday's NACKL and taps, and the epochs table">
 </p>
-<p align="center"><em>Tablet in portrait with six wallets · wallet sheet with level, Smart values, *Earliest swap* and Boost · Popit Game – farm, MamaBoard, login status (demo values)</em></p>
+<p align="center"><em>Tablet in portrait with six wallets · wallet sheet: level next to the name, NACKL and taps for today and yesterday, epochs with payout per session (demo values)</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/NacklDigger-Android-legend.png" height="520" alt="Settings: What you see on a wallet – power button, session dots with grey ring, pickaxe and coin, level, boost, earliest swap">
+  <img src="docs/screenshots/NacklDigger-Android-tap-speed.png" width="330" alt="Settings: Tap speed – Fast or Classic 1.7 s">
+</p>
+<p align="center"><em>⚙ → <b>What you see on a wallet</b> explains every symbol, including the grey ring · ⚙ → <b>Tap speed</b>: Classic (default) or Fast (demo)</em></p>
 
 **Comfort & safety**
-- Header with CPU load, **GPU %**, device temperature, network quality, **Pace** and success rate (wallets that are ON; tap ✓ to also see the last hour – how busy the network is right now). *Pace %* shows how much of what the wallets want to send to the block producer the shared budget allows – ~100 % with 1–2 wallets, much lower when many wallets share a tight line; great for comparing connections or VPN exits. ⚙ → *Statistics* keeps min/max of Net, Pace, battery temperature and difficulty since app start, and shows what your connection tolerates at the block producer (*Line ≈ N/min*, measured with 5–6 wallets in 15–20 min). *Net %* is honest: it counts every single submit answer including retries (*queue full*, 429, no answer), so it shows how tough the network really is – the ✓ rate next to it shows what still got through. While all wallets rest, *Net ~31 %* (dashed) keeps the last value measured while submitting instead of the much higher read-only value
+- Header with CPU load, **GPU %**, device temperature, network quality, **Pace** and success rate (wallets that are ON; tap ✓ to also see the last hour – how busy the network is right now – and **Epochs while ON**: the share of epochs in the last hour that got a confirmed session and the share skipped; ON times survive an app restart). Tips show a countdown (*N s*) and close on tap. *Pace %* shows how much of what the wallets want to send to the block producer the shared budget allows – ~100 % with 1–2 wallets, much lower when many wallets share a tight line; great for comparing connections or VPN exits. ⚙ → *Statistics* keeps min/max of Net, Pace, battery temperature and difficulty since app start, and shows what your connection tolerates at the block producer (*Line ≈ N/min*, measured with 5–6 wallets in 15–20 min). *Net %* is honest: it counts every single submit answer including retries (*queue full*, 429, no answer), so it shows how tough the network really is – the ✓ rate next to it shows what still got through. While all wallets rest, *Net ~31 %* (dashed) keeps the last value measured while submitting instead of the much higher read-only value
 - Heat protection: switches the wallets off when the device gets too hot and **back on by itself once it has cooled down** (background mode stays active meanwhile); daily tap limit; optional off at the new 24-h epoch and back on after 1–16 h (− / +, default 8 h) – *Apply now* also uses it for the day already running; only wallets that were running (or stopped at the daily limit) come back, wallets already off stay in standby, S-wallets too
 - **Help on every symbol:** tap a chip, dot or small symbol (GPU %, CPU, Net, tap dots, ⇄ tag …) for a short explanation, hold buttons like *Earliest swap*; ⚙ → *What you see on a wallet* explains every element of a wallet card
 - **Encrypted backup** of settings and all pairings, S-wallet marks, *Earliest swap* and AUTO/MANUAL (restore after reinstalling; Boost logins connect again)
