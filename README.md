@@ -28,7 +28,7 @@
 - 🐝 **2, 4, 6, 8, 10 or 12 wallets on one device** – one tap row per wallet
 - 🚀 **GPU assist** – the graphics chip searches the taps, 20× to 85× faster than one CPU core: ~10 % CPU, a cooler device and far more wallets per device (Tab S7 FE: 8 wallets at hard 21). WebGPU or OpenGL ES – also on Samsung Xclipse and older phones
 - 🤖 **AUTO by default** – a tap every 1.714 s per wallet, evenly spread, every tap visible in the row. Prefer your own finger? Switch the small **AUTO** button off and tap yourself
-- ⏱ **Tap speed** in ⚙ Settings – *Classic* (default, one tap every 1.7 s, about 2 minutes per session) or *Fast* (the GPU taps as fast as it safely can, 70 taps in roughly 15–40 s). Just for fun: measured on two tablets (3 Dec 2026), Fast pays the same per session and gets the same share of credited epochs – no extra NACKL, no loss either; more battery and warmth, taps only with the app in front
+- ⏱ **Tap speed** in ⚙ Settings – *Classic* (default, one tap every 1.7 s, about 2 minutes per session) or *Fast* (the GPU taps as fast as it safely can, 70 taps in roughly 15–40 s). Just for fun: measured on two tablets (3 Dec 2026), Fast pays the same per session and gets the same share of credited epochs – no extra NACKL, no loss either; more battery and warmth, taps fast only with the app in front
 - ⏻ **A real power button per wallet** – a softly breathing red standby light when off, a shimmer in the wallet's colour when on
 - 👀 **Always see what's running** – *root 1/2 · submitting*, *proof 2/2 · submitting*, *premined · ready*, also for the previous session while the next one is already being mined
 - ⚡ **Performance test** in ⚙ Settings – measures CPU and GPU and tells you how many wallets your device can run
