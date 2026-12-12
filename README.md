@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>All-in-one</b> Android app for Acki Nacki: <b>mining NACKL</b>, <b>Popit Game boost claims</b> and <b>MamaBoard upgrades</b> – 2 to 12 wallets at once on one phone or tablet.<br>
-  The app taps for you (<b>AUTO</b>), claims your rewards and boost – <b>100 % local, no cloud</b>.
+  The app taps for you, claims your rewards and boost – <b>100 % local, no cloud</b>.
 </p>
 
 <p align="center">
@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/NacklDigger-Android-landscape.png" width="860" alt="Tablet in landscape with six wallets, four digging and two in standby; session dots with grey rings for skipped epochs">
+  <img src="docs/screenshots/NacklDigger-Android-landscape.png" width="860" alt="Tablet in landscape with six wallets, four digging with Fast taps and two in standby; session dots with grey rings for skipped epochs; a small clock on the power button of a wallet with own run times">
 </p>
-<p align="center"><em>Tablet with six wallets: four digging with GPU assist (CPU 11 %, GPU 12 % in the header), two in standby · session dots per wallet (green confirmed, red lost, grey ring skipped) · wallet level (Lv.) in every tap row · today's NACKL next to each name (demo values)</em></p>
+<p align="center"><em>Tablet with six wallets: four digging with Fast taps on the GPU (CPU 11 %, GPU 12 % in the header), two in standby · small clock on Wallet 2's power button = own run times · session dots per wallet (green confirmed, red lost, grey ring skipped) · wallet level (Lv.) in every tap row · today's NACKL next to each name (demo values)</em></p>
 
 > 🖥️ **100 % local – no cloud.** Everything runs on your own phone or tablet: mining, boost claims and MamaBoard upgrades. There is no server or cloud service in between, so nobody else holds your keys or logins – but it uses the **real computing power of your device**: it gets slower for other apps, uses battery and **can get very warm**. Keep it on the charger, out of the sun and without a case, and use the built-in heat protection.
 
@@ -27,13 +27,14 @@
 
 - 🐝 **2, 4, 6, 8, 10 or 12 wallets on one device** – one tap row per wallet
 - 🚀 **GPU assist** – the graphics chip searches the taps, 20× to 85× faster than one CPU core: ~10 % CPU, a cooler device and far more wallets per device (Tab S7 FE: 8 wallets at hard 21). WebGPU or OpenGL ES – also on Samsung Xclipse and older phones
-- 🤖 **AUTO by default** – a tap every 1.714 s per wallet, evenly spread, every tap visible in the row. Prefer your own finger? Switch the small **AUTO** button off and tap yourself
-- ⏱ **Tap speed** in ⚙ Settings – *Classic* (default, one tap every 1.7 s, about 2 minutes per session) or *Fast* (the GPU taps as fast as it safely can, 70 taps in roughly 15–40 s). Just for fun: measured on two tablets (3 Dec 2026), Fast pays the same per session and gets the same share of credited epochs – no extra NACKL, no loss either; more battery and warmth, taps fast only with the app in front. With Fast the next session is premined only after the previous proof is out (automatic) – about half the green rings on slower devices
+- 🤖 **The app taps for you** – every wallet taps by itself, evenly spread, every tap visible in the row
+- ⏱ **Fast taps** (default) – the GPU taps as fast as it safely can (70 taps in roughly 15–40 s) and slows down by itself when the device gets busy; *Classic* (one tap every 1.7 s, about 2 minutes per session) can be chosen in ⚙ → *Tap speed*. A short **GPU check** at the first start (a few seconds, progress bar) switches Fast on once if the GPU passes. Same payout per session as Classic (measured 3 Dec 2026), but a fresh session is ready in seconds – which is what lets *Premine: Auto* skip premining in a bad network. ⚙ → *Tap speed* shows a scale: now, the 15-minute mean and this device's fastest tap
+- 🛟 **Premine: Auto** – premines the next session while the network is fine and switches that off when less than half of the last hour's sessions get through (back on from 65 %). A small red **⚡ emergency-power** sign on every running wallet shows when it is off. Measured: about 9 points more credited epochs without premining at ~50 % confirmed, 4–7 points better with it in a good network
 - ⏻ **A real power button per wallet** – a softly breathing red standby light when off, a shimmer in the wallet's colour when on
 - 👀 **Always see what's running** – *root 1/2 · submitting*, *proof 2/2 · submitting*, *premined · ready*, also for the previous session while the next one is already being mined
-- ⚡ **Performance test** in ⚙ Settings – measures CPU and GPU and tells you how many wallets your device can run
+- 🧭 **Performance test** (speedometer button in ⚙ Settings) – measures CPU and GPU and tells you how many wallets your device can run
 - 🔄 **Smart swap** – mark reserve wallets with an **S** (long press on the power button): when a running wallet is worn out late in the day, a fresh S-wallet takes over by itself – and at the new 24-h day everything switches back
-- 🕐 **Own run times per wallet** – up to 3 on/off windows per 24-h epoch (e.g. 1–7 h and 15 h–end), shown as real clock times; the wallet switches on and off by itself, *Copy times* takes over the windows of another wallet
+- 🕐 **Own run times per wallet** – up to 3 on/off windows per 24-h epoch (e.g. 1–7 h and 15 h–end), shown as real clock times; the wallet switches on and off by itself, *Copy times* takes over the windows of another wallet; a small clock on the power button marks such wallets
 - 📈 **Statistics chart** – credited epochs % per hour for today, yesterday, the day before and the 7-day mean, a mark where each 24-h epoch ended, and a crosshair to read any hour
 - 🌱 **Boost auto-claim** – connect a wallet once and the app claims the Popit Game farm boost 5× a day and upgrades your MamaBoard when you have enough boost
 - ↔️ **Swap places** – hold a wallet's name for 1.5 s and drag it onto another; *Wallet 1, 2, …* stay with the position, colours move with the wallet
@@ -82,7 +83,7 @@
 
 1. **Install** the APK from [Releases](https://github.com/NeoRider12/Nackl-Digger/releases/latest).
 2. **Pair** your AN Wallet: tap a wallet → *Wallet Connect* → confirm the connection and the mining key in the AN Wallet.
-3. After pairing the wallet **switches on by itself** (the power button stops and starts it) – it runs in **AUTO** and the app taps every 1.7 s for you (70 taps over about 2 minutes count per epoch of ~5.5 min).
+3. After pairing the wallet **switches on by itself** (the power button stops and starts it) and the app taps for you – with *Fast* the 70 taps of a session take seconds instead of 2 minutes (70 taps count per epoch of ~5.5 min).
 4. Best results: keep the app in front on the charger with ⚙ → **Dim screen while digging → Extreme −100 %**, and run ⚙ → **Performance test** before adding more wallets. ☾ **BG** keeps the app alive in the background (boost claims, short breaks).
 5. The app **submits** each session and shows `✓ confirmed` or `✗ …`. **NACKL arrives** in your wallet a few minutes later – the app claims it for you.
 
@@ -90,9 +91,9 @@
 
 **Mining**
 - **2, 4, 6, 8, 10 or 12 wallets** on phones and tablets – as many as your device handles (see the performance test); tablet layouts 3 × 2 up to 4 × 3, phones scroll
-- **AUTO or manual per wallet** – one small AUTO toggle; AUTO is the default and has no knobs to get wrong, switched off you tap yourself
+- **Taps by itself** – every wallet taps automatically (the AUTO/MANUAL button is gone since 12 Dec 2026); *Fast* on the GPU by default, *Classic* every 1.7 s as an option
 - **Power button per wallet** (top right): red standby glow when off, wallet-coloured shimmer when on, a fast-running ring while a restore runs
-- **Clear status lines:** next to AUTO the current step (*root 1/2 · submitting*, *root ✓ · waiting for interval*, *proof 2/2 · submitting*, *premined · ready*, or *tapping · prev. proof 2/2* while the previous session is still being submitted); in the tap row what is happening right now; at the bottom times and the last payout
+- **Clear status lines:** the current step (*root 1/2 · submitting*, *root ✓ · waiting for interval*, *proof 2/2 · submitting*, *premined · ready*, or *tapping · prev. proof 2/2* while the previous session is still being submitted); in the tap row what is happening right now; at the bottom times and the last payout
 - **GPU assist** (on by default when a usable GPU is found, switch in ⚙): every tap is searched on the graphics chip – BLAKE3 like the Bee Engine, one compression per try. Self-test at start, every nonce is checked again on the CPU and in the engine, taps keep their real timestamp; on any error the CPU takes over. Each GPU tap is handed to the engine at exactly the position the engine expects (since 9 Dec 2026 – before, a mismatch made the engine re-compute such taps on the CPU, blocking the wallet for seconds to minutes; at difficulty 23 that cost 5–7 % of all taps as green rings, now none). A search that only timed out because the wallet's worker was busy is retried on the GPU. Two ways to the GPU:
   - **WebGPU** – Qualcomm Adreno, ARM Mali and Intel on Android 12+
   - **OpenGL ES 3.1** compute (native) – where the WebView blocks WebGPU, e.g. **Samsung Xclipse** (Galaxy A55) or Qualcomm/Mali phones below Android 12
@@ -102,6 +103,7 @@
 - **Performance test:** 1 wallet alone, then 2/4/6/8/10/12 wallets at once, plus the GPU, at the current difficulty – with a recommendation (*With GPU assist up to N*). Wallets that are ON are paused for the test and switched back on afterwards. The difficulty is known even with all wallets off (last value, read once at start); before the first pairing you can pick it yourself (*auto · 20–25*)
 - **Epoch-aware:** shows taps, duration and time left; waits for the next epoch instead of starting a session that could not finish in time
 - **Premining:** the next session is mined while the previous one is still being submitted. If the previous one was credited, the next goes out right after the new epoch starts – no epoch is lost to a slow network (Bee Engine patches by act / Goblin 😊). A premined session that can't be used after a failure is not counted as a second failure. With *Fast* taps the next session is premined only after the previous one sent its proof, so the proof isn't slowed down by tapping (automatic, never with *Classic*)
+- **Premine: Auto / On / Off** (⚙ → *Premine*, default Auto): in a bad network a failed session also throws away the premined one, costing a second epoch. *Auto* looks at *Last hour: x % of the sessions confirmed* of all wallets on the device – below 50 % premining off, from 65 % on again, at most one switch per 20 min. Only with Fast that really taps fast (mean under 1.3 s per tap over 15 min); with Classic premining stays on, because a fresh session would need about 2 minutes just for its taps. While it is off, every running wallet shows a small red **⚡** at the start of its status line; the setting shows *Now on/off since HH:MM · last hour x % confirmed*. Basis: same-time tests on two tablets, 10/11 Dec 2026
 - **Fast taps that don't jam:** *Fast* speeds up by how busy this device's GPU is, holds back gently while a proof is computed (fitted to the device), and waiting for a busy CPU no longer counts as a jam. While taps are held back the tap field says *Worker busy (proof) – taps resume by themselves*
 - **Patient submitting:** root (up to 210 s) and proof (up to 240 s) are resent unchanged, also after the epoch has ended – the session still counts
 
@@ -152,10 +154,10 @@
 <p align="center"><em>Tablet in portrait with six wallets · wallet sheet: level next to the name, NACKL and taps for today and yesterday, epochs with payout per session (demo values)</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/NacklDigger-Android-legend.png" height="520" alt="Settings: What you see on a wallet – power button, session dots with grey ring, pickaxe and coin, level, boost, earliest swap">
-  <img src="docs/screenshots/NacklDigger-Android-tap-speed.png" width="330" alt="Settings: Tap speed – Fast or Classic 1.7 s">
+  <img src="docs/screenshots/NacklDigger-Android-legend.png" height="520" alt="Settings: What you see on a wallet – power button, S, clock for own run times, emergency power, session dots, pickaxe and coin, level, boost, earliest swap">
+  <img src="docs/screenshots/NacklDigger-Android-tap-speed.png" height="520" alt="Settings: Tap speed Fast with a scale (now, 15-minute mean, fastest tap of this device, 1.3 s limit) and Premine Auto with its status line">
 </p>
-<p align="center"><em>⚙ → <b>What you see on a wallet</b> explains every symbol, including the grey ring · ⚙ → <b>Tap speed</b>: Classic (default) or Fast (demo)</em></p>
+<p align="center"><em>⚙ → <b>What you see on a wallet</b> explains every symbol, including the clock and the ⚡ · ⚙ → <b>Tap speed</b> with its scale (gold dot = now, white line = 15-min mean, grey tick = this device's fastest, orange = 1.3 s limit) and <b>Premine: Auto</b> (demo values)</em></p>
 
 <p align="center">
   <img src="docs/screenshots/NacklDigger-Android-run-times.png" height="470" alt="Wallet sheet: Run times with two windows, 0–6 h and 15 h–end, a bar with the current time, Copy times">
@@ -164,12 +166,12 @@
 <p align="center"><em>Wallet sheet → <b>Run times</b>: own on/off windows per wallet · ⚙ → <b>Statistics</b>: credited epochs % per hour with crosshair and 24-h epoch marks (demo values)</em></p>
 
 **Comfort & safety**
-- Header with CPU load, **GPU %**, device temperature, network quality, **Pace** and success rate (wallets that are ON; tap ✓ to also see the last hour – how busy the network is right now – and **Epochs while ON**: the share of epochs in the last hour that got a confirmed session (bold, green from 60 %, red below 40 %) and the share skipped; ON times survive an app restart). Tips show a countdown (*N s*) and close on tap. *Pace %* shows how much of what the wallets want to send to the block producer the shared budget allows – ~100 % with 1–2 wallets, much lower when many wallets share a tight line; great for comparing connections or VPN exits. ⚙ → *Statistics* keeps min/max of Net, Pace, battery temperature and difficulty since app start, and shows what your connection tolerates at the block producer (*Line ≈ N/min*, measured with 5–6 wallets in 15–20 min). *Net %* is honest: it counts every single submit answer including retries (*queue full*, 429, no answer), so it shows how tough the network really is – the ✓ rate next to it shows what still got through. While all wallets rest, *Net ~31 %* (dashed) keeps the last value measured while submitting instead of the much higher read-only value
+- Header with CPU load, **GPU %**, device temperature, network quality, **Pace** and success rate (wallets that are ON; tap ✓ to also see the last hour – how busy the network is right now – and **Epochs while ON**: the share of epochs in the last hour that got a confirmed session (bold, green from 60 %, red below 40 %) and the share skipped; ON times survive an app restart). Tips show a countdown (*N s*) and close on tap. *Pace %* shows how much of what the wallets want to send to the block producer the shared budget allows – ~100 % with 1–2 wallets, much lower when many wallets share a tight line; great for comparing connections or VPN exits. ⚙ → *Statistics* (a fixed table, one line per value) keeps min/max of Net, Pace, battery temperature and difficulty since app start, and shows what your connection tolerates at the block producer (*Line ≈ N/min*, measured with 5–6 wallets in 15–20 min). *Net %* is honest: it counts every single submit answer including retries (*queue full*, 429, no answer), so it shows how tough the network really is – the ✓ rate next to it shows what still got through. While all wallets rest, *Net ~31 %* (dashed) keeps the last value measured while submitting instead of the much higher read-only value
 - Heat protection: switches the wallets off when the device gets too hot and **back on by itself once it has cooled down** (background mode stays active meanwhile); daily tap limit; optional off at the new 24-h epoch and back on after 1–16 h (− / +, default 8 h) – *Apply now* also uses it for the day already running; only wallets that were running (or stopped at the daily limit) come back, wallets already off stay in standby, S-wallets too. *Apply now* always works, also with the switch for the new epoch off
 - **Own run times per wallet** (wallet sheet → *Run times*): up to 3 on/off windows in hours from the start of the 24-h epoch (0 h … *end*). A bar shows the windows and *now*, each window shows its real clock times for this epoch, and the tap row says when the wallet comes on (*On at 15:21 (own times)*). The power button overrides until the next switch time; with each new 24-h epoch the plan applies again. *Copy times* takes over the windows of another wallet. The daily schedule leaves these wallets alone, Smart swap, daily limit and heat protection keep their own rules; run times are part of the backup
 - **Statistics chart** (⚙ → *Statistics* → *Credited epochs % per hour and 24h-epoch switches*): one point per full hour – the *Epochs while ON* value of the ✓ % tip at that moment – for today, yesterday and the day before, plus the 7-day mean (dashed, with its total % in the legend). A short mark on each day's line shows where the 24-h epoch ended. Hold a finger on the chart and move sideways: today's value at that hour appears in gold on the left scale
 - **Help on every symbol:** tap a chip, dot or small symbol (GPU %, CPU, Net, tap dots, ⇄ tag …) for a short explanation, hold buttons like *Earliest swap*; ⚙ → *What you see on a wallet* explains every element of a wallet card
-- **Encrypted backup** of settings and all pairings, S-wallet marks, *Earliest swap* and AUTO/MANUAL (restore after reinstalling; Boost logins connect again)
+- **Encrypted backup** of settings and all pairings, S-wallet marks, *Earliest swap*, own run times and the statistics chart (restore after reinstalling; Boost logins connect again). From Android 10 the uninstall dialog also offers *Keep app data*
 - **App update** (⚙ → Backup): the button lights up when a newer release is on GitHub and downloads the APK
 - **Quit app** (⚙ header, tap twice) closes the app completely – also when it's locked in the recent-apps view. The **back button** only sends the app to the background, it keeps mining
 - **Balances:** locked/unlocked total of all wallets in ⚙ → *Statistics*, once an hour in the log
@@ -196,8 +198,11 @@ Live page showing how many Acki Nacki block keepers support the next node versio
 
 ## FAQ
 
-**AUTO or tapping yourself?**
-AUTO is the easy way: press the power button and let the app dig. To tap yourself, switch the small AUTO button off. It only taps while the wallet is ON and a session can still finish in the epoch, and it stops at the network's daily limit of 12,000 taps per wallet. Run ⚙ → *Performance test* once to see how many wallets your device keeps up with.
+**Fast or Classic?**
+Fast is the default: the GPU taps as fast as it safely can, so a session is ready in seconds. It pays the same per session as Classic (1 tap every 1.7 s), uses a bit more battery and warmth and only taps fast with the app in front. Fast is what lets *Premine: Auto* switch premining off in a bad network – with Classic premining stays on. If the GPU check at the first start fails (or GPU assist is off), Fast taps every 1.7 s like Classic. Either way the app only taps while the wallet is ON and a session can still finish in the epoch, and it stops at the network's daily limit of 12,000 taps per wallet. Run ⚙ → *Performance test* once to see how many wallets your device keeps up with.
+
+**What does the red ⚡ on a wallet mean?**
+*Premine: Auto* has switched premining off because less than half of the sessions in the last hour were confirmed. In such a network a failed session also throws away the premined next one – without premining the next session starts fresh, and with Fast taps that takes only seconds. From 65 % confirmed premining comes back on and the ⚡ disappears. ⚙ → *Premine* shows since when and the current share; *On* or *Off* there overrides the automatic.
 
 **CPU shows 99 % (red) – is that bad?**
 No. The CPU chip shows the busiest single thread, averaged over the last minute – not the whole phone. Each wallet builds a proof for every submission, which keeps one thread near 100 % for a few seconds while the other cores are mostly idle, so short peaks are normal. Only if it stays red for minutes *and* sessions fail or the phone gets hot, try fewer wallets.
