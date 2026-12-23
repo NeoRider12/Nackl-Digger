@@ -21,6 +21,8 @@
 
 > 🖥️ **100 % local – no cloud.** Everything runs on your own phone or tablet: mining, boost claims and MamaBoard upgrades. There is no server or cloud service in between, so nobody else holds your keys or logins – but it uses the **real computing power of your device**: it gets slower for other apps, uses battery and **can get very warm**. Keep it on the charger, out of the sun and without a case, and use the built-in heat protection.
 
+> ⏳ **The current mining is coming to an end.** Acki Nacki has announced that the old mining closes around the end of December 2026 and that new **TEE Miners** take its place. Nackl Digger mines until then; after the switch it can no longer mine, and the TEE Miners are a different system that this app does not support. The latest release is planned as the last one. Your NACKL and your wallet key are in the AN Wallet, not in this app. For the rules of the new mining and what happens to the MamaBoard, please follow the official Acki Nacki channels. **Thank you to everyone who tested and sent logs!**
+
 ---
 
 ## Top features
@@ -29,17 +31,19 @@
 - 🚀 **GPU assist** – the graphics chip searches the taps, 20× to 85× faster than one CPU core: ~10 % CPU, a cooler device and far more wallets per device (Tab S7 FE: 8 wallets at hard 21). WebGPU or OpenGL ES – also on Samsung Xclipse and older phones
 - 🤖 **The app taps for you** – every wallet taps by itself, evenly spread, every tap visible in the row
 - ⏱ **Fast taps** (default) – the GPU taps as fast as it safely can (70 taps in roughly 15–40 s) and slows down by itself when the device gets busy; *Classic* (one tap every 1.7 s, about 2 minutes per session) can be chosen in ⚙ → *Tap speed*. A short **GPU check** at the first start (a few seconds, progress bar) switches Fast on once if the GPU passes. Same payout per session as Classic (measured 3 Dec 2026), but a fresh session is ready in seconds – which is what lets *Premine: Auto* skip premining in a bad network. ⚙ → *Tap speed* shows a scale: now, the 15-minute mean and this device's fastest tap
+- 💸 **Hardly any lost payouts** – a confirmed epoch is only paid out for about half an hour. If no further session of that wallet gets through in time, the app claims it itself and repeats that until the chain shows that it worked. Measured 21/22 Dec 2026 on two tablets in a weak network: about 10 % of the confirmed sessions unpaid before, about 1 % now
+- 🛡 **Watcher** (optional) – if Android ends the app without warning, it is started again within ~4–10 minutes and the wallets that were ON continue
 - 📊 **One clear number: Ep** – the header shows the **credited epochs of the last hour** (confirmed and skipped epochs counted – what really pays), green from 60 %, red below 40 %; tap it for the sessions of the last 15 min, last hour and today
 - 💪 **Wallet strength** – a coloured percentage behind today's taps: what a session pays now compared with a fresh wallet (100 % up to ~3.5k taps, 0 % at 12k)
 - ⏸ **Pause when the network refuses sessions** – if the contract keeps rejecting new sessions, the wallets pause (30 s up to 5 min) instead of tapping on and on; one wallet keeps trying every 45 s and all continue as soon as one gets through
-- 🛟 **Premine: Auto** – premines the next session while the network is fine and switches that off when less than half of the last hour's sessions get through (back on from 65 %); ⚙ → *Premine* shows it on a scale with the 24-h range. A small red **⚡ emergency-power** sign on every running wallet shows when it is off. Measured: about 9 points more credited epochs without premining at ~50 % confirmed, 4–7 points better with it in a good network
+- 🛟 **Premine: Auto** – premines the next session while the network is fine and switches that off when less than half of the last hour's sessions get through (back on from 65 %); ⚙ → *Premine* shows it on a scale with the 24-h range. A small red **⚡ emergency-light** sign on every running wallet shows when it is off. Measured: about 9 points more credited epochs without premining at ~50 % confirmed, 4–7 points better with it in a good network
 - ⏻ **A real power button per wallet** – a softly breathing red standby light when off, a shimmer in the wallet's colour when on
 - 👀 **Always see what's running** – *root 1/2 · submitting*, *proof 2/2 · submitting*, *premined · ready*, also for the previous session while the next one is already being mined
 - 🧭 **Performance test** (speedometer button in ⚙ Settings) – measures CPU and GPU and tells you how many wallets your device can run
 - 🔄 **Smart swap** – mark reserve wallets with an **S** (long press on the power button): when a running wallet is worn out late in the day, a fresh S-wallet takes over by itself – and at the new 24-h day everything switches back
 - 🕐 **Own run times per wallet** – up to 3 on/off windows per 24-h epoch (e.g. 1–7 h and 15 h–end), shown as real clock times; the wallet switches on and off by itself, *Copy times* takes over the windows of another wallet; a small clock on the power button marks such wallets
 - 📈 **Statistics chart** – credited epochs % per hour for today, yesterday, the day before and the 7-day mean, a mark where each 24-h epoch ended, and a crosshair to read any hour
-- 🌱 **Boost auto-claim** – connect a wallet once and the app claims the Popit Game farm boost 5× a day and upgrades your MamaBoard when you have enough boost
+- 🌱 **Boost auto-claim** – connect a wallet once and the app claims the Popit Game farm boost 5× a day and upgrades your MamaBoard when you have enough boost – up to level 72, never the levels above, where a try can fail and drop the board
 - ↔️ **Swap places** – hold a wallet's name for 1.5 s and drag it onto another; *Wallet 1, 2, …* stay with the position, colours move with the wallet
 - 🌙 **Smart swap (S-wallets)**
 - **Why:** the NACKL per session falls with the taps a wallet already has that day – on average (23 Nov – 2 Dec, hour of the day taken out) full value up to ~3,000 taps, about 80 % at 6k, 40 % at 8.5k, a fifth at 10.5k, an eighth at 11.5k, and nothing after 12 000 (Miner contract); the curve shifts from day to day with how many and how fresh the other miners are. A fresh wallet earns full value even late in the day
@@ -52,7 +56,7 @@
 
 **Boost · Popit Game**
 - **Connect once per wallet:** wallet sheet → *Connect for Boost* → confirm in the AN Wallet (QR or *Open in AN Wallet*). This is a separate login for the game, not the mining key; it stays on your device and only allows actions in the Popit Game
-- **Automatic:** with ⚙ → *Boost · Popit Game* on, the app claims – also for wallets that are not mining – the farm reward as soon as it is ready (5× a day), starts the next round and – if *Auto upgrade* is ticked – buys the next MamaBoard part when your boost covers the price
+- **Automatic:** with ⚙ → *Boost · Popit Game* on, the app claims – also for wallets that are not mining – the farm reward as soon as it is ready (5× a day), starts the next round and – if *Auto upgrade* is ticked – buys the next MamaBoard part when your boost covers the price (up to level 72)
 - **By hand:** *Claim now* and *Upgrade MamaBoard* buttons in the wallet sheet, with farm progress (x/5), boost balance and the next part
 - **In the tap row:** a small ring fills up until the next claim, *x/5* next to it; *+552 Boost* floats up when claimed
 - **Boost only:** all wallets can stay OFF – background mode keeps running just for boost claims and upgrades, so the device stays cool
@@ -64,7 +68,7 @@
 - **Swap places by drag & drop:** hold a wallet's name for 1.5 s, then drag it onto another wallet (moving earlier just scrolls). **The number belongs to the position** – the top box is always *Wallet 1* – while each wallet keeps its colour
 - **Fewer wallets keep the ones in front:** with *Wallets on this device* = 6 the first 6 are shown; the others are only hidden (pairing kept) and come back when you raise the number. ⚙ Settings lists hidden paired wallets
 
-**Background mode (optional)** – keeps the app alive behind other apps and for boost claims: ☾ BG in the header, with a step-by-step setup (notifications, battery, manufacturer settings) and a notification with a Stop button. For mining, keep the app in front with the screen dimmed to black (⚙ → *Extreme −100 %*)
+**Background mode (optional)** – keeps the app alive behind other apps and for boost claims: the round ☾ button in the header (next to ⚙), with a step-by-step setup (notifications, battery, Watcher, manufacturer settings) and a notification with a Stop button. For mining, keep the app in front with the screen dimmed to black (⚙ → *Extreme −100 %*)
 - 📶 **Network-friendly with many wallets** – staggered starts and sessions, shared status reads, smart resubmission, late root/proof and endpoint failover
 - 💰 **Today's NACKL next to every wallet**, rewards claimed automatically, per-epoch overview of sessions and payouts
 - ⛏️ **See every result at a glance** – a gold-laden pickaxe for a confirmed session, a pickaxe bursting apart in slow motion for a failed one, a spinning $NACKL coin for every payout – right in the wallet's box, no pop-up messages covering the other wallets
@@ -73,9 +77,9 @@
 <p align="center">
   <img src="docs/screenshots/NacklDigger-Android-phone.png" height="460" alt="Phone with four wallets, level and session dots">
   <img src="docs/screenshots/NacklDigger-Android-performance-test.png" height="460" alt="Performance test in the settings">
-  <img src="docs/screenshots/NacklDigger-Android-background-mode.png" height="460" alt="Background mode setup">
+  <img src="docs/screenshots/NacklDigger-Android-background-mode.png" height="460" alt="Background mode setup in four steps: notifications, battery, Watcher, manufacturer setting">
 </p>
-<p align="center"><em>Phone with four wallets · performance test at hard 21 with GPU assist · background mode setup (demo values)</em></p>
+<p align="center"><em>Phone with four wallets · performance test at hard 21 with GPU assist · background mode setup with the Watcher (demo values)</em></p>
 
 <p align="center">
   <img src="docs/screenshots/NacklDigger-Android-effects.webp" width="860" alt="Wallet effects: confirmed session, failed session and payout">
@@ -87,7 +91,7 @@
 1. **Install** the APK from [Releases](https://github.com/NeoRider12/Nackl-Digger/releases/latest).
 2. **Pair** your AN Wallet: tap a wallet → *Wallet Connect* → confirm the connection and the mining key in the AN Wallet.
 3. After pairing the wallet **switches on by itself** (the power button stops and starts it) and the app taps for you – with *Fast* the 70 taps of a session take seconds instead of 2 minutes (70 taps count per epoch of ~5.5 min).
-4. Best results: keep the app in front on the charger with ⚙ → **Dim screen while digging → Extreme −100 %**, and run ⚙ → **Performance test** before adding more wallets. ☾ **BG** keeps the app alive in the background (boost claims, short breaks).
+4. Best results: keep the app in front on the charger with ⚙ → **Dim screen while digging → Extreme −100 %**, and run ⚙ → **Performance test** before adding more wallets. **☾** keeps the app alive in the background (boost claims, short breaks).
 5. The app **submits** each session and shows `✓ confirmed` or `✗ …`. **NACKL arrives** in your wallet a few minutes later – the app claims it for you.
 
 ## All features
@@ -113,7 +117,9 @@
 **Background mode (optional)**
 - Keeps the app alive with another app in front or the screen off – enough for boost claims, reward claims and short breaks
 - ⚠ With the screen fully off for hours, it depends on the device: some throttle, and in our tests Samsung ended the app after 1–2.5 h even with *Unrestricted* battery. For mining through the night keep the screen on and dimmed to black (⚙ → *Extreme −100 %*)
-- Setup sheet with checklist: notifications, *no battery restrictions*, and the exact menu path for Samsung, Xiaomi/Redmi, Huawei/Honor, Oppo/Realme/OnePlus, Vivo, Asus and Tecno/Infinix/itel
+- **☾ button** in the header: grey with ✕ = off, gold ring = on and waiting for a wallet, green = running, orange dot = a permission is missing
+- Setup sheet with checklist: notifications, *no battery restrictions*, the optional **Watcher**, and the exact menu path for Samsung, Xiaomi/Redmi, Huawei/Honor, Oppo/Realme/OnePlus, Vivo, Asus and Tecno/Infinix/itel
+- **Watcher:** checks every few minutes whether the app is still alive and starts it again if Android ended it. Needs *Display over other apps* (without it you get a notification to tap). It does nothing when you close the app yourself – swiped away, *Stop* in the notification or *Quit app*
 - Permanent notification with live status, **Total NACKL today · yesterday** of all wallets and a Stop button; runs only while a wallet is ON
 
 **When the network is busy**
@@ -130,7 +136,7 @@
 - **Self-healing:** reads the session state from the contract if the node's events don't arrive, clears a stuck session on chain, auto-restore after repeated failures
 
 **Payouts**
-- **Automatic claiming:** if a confirmed epoch is not paid out with the next session in time, the app sends `get_reward` itself at the last moment (retried every minute until it gets through), so rewards don't expire – but never while a session of that wallet is being submitted, so the two can't get in each other's way. For a wallet that is **off** it doesn't wait: `get_reward` goes out as soon as the contract can pay (from the next-but-one epoch, about 6–11 min after the last session landed) and is sent again if the payout is still missing two epochs later
+- **Automatic claiming:** usually the next confirmed session of a wallet brings the payout. If none gets through in time, the app sends `get_reward` itself – from 3 epochs after the confirmed session, for a wallet that is **off** already from 2 – and repeats it until the chain shows that it ran. It can run alongside a session that is being submitted without disturbing it
 - **NACKL today** next to every wallet name (current 24-h day)
 - ⚙ → Statistics: **NACKL today · ≈ expected · yesterday** of all wallets on the device
 - **Automatic log** (optional): saved to Downloads at 00:00 · 08:00 · 16:00
@@ -157,7 +163,7 @@
 <p align="center"><em>Tablet in portrait with six wallets · wallet sheet: level next to the name, NACKL and taps for today and yesterday, epochs with payout per session (demo values)</em></p>
 
 <p align="center">
-  <img src="docs/screenshots/NacklDigger-Android-legend.png" height="520" alt="Settings: What you see on a wallet – power button, S, clock for own run times, emergency power, tempo arrows, wallet strength, session dots and Ep, pickaxe and coin, level, boost, earliest swap">
+  <img src="docs/screenshots/NacklDigger-Android-legend.png" height="520" alt="Settings: What you see on a wallet – power button, S, clock for own run times, emergency light, tempo arrows, wallet strength, session dots and Ep, pickaxe and coin, level, boost, earliest swap">
   <img src="docs/screenshots/NacklDigger-Android-tap-speed.png" height="520" alt="Settings: Tap speed Fast with a scale (now, 15-minute mean, fastest tap of this device, 1.3 s limit) and Premine Auto with its scale: red below 50 %, green from 65 %, gold dot for the last hour, marks for the 24-h minimum and maximum">
 </p>
 <p align="center"><em>⚙ → <b>What you see on a wallet</b> explains every symbol, including the clock and the ⚡ · ⚙ → <b>Tap speed</b> with its scale (gold dot = now, white line = 15-min mean, grey tick = this device's fastest, orange = 1.3 s limit) and <b>Premine: Auto</b> (demo values)</em></p>
@@ -214,10 +220,10 @@ No. The CPU chip shows the busiest single thread, averaged over the last minute 
 Open ⚙ → *Performance test* (about 25 s; wallets that are ON are paused for it). It measures CPU and GPU at the current difficulty and recommends how many wallets your device can run (up to 12). With GPU assist it calculates carefully – real search time per tap and room for the epoch start, when all wallets tap at once – so mid-range phones get a lower, realistic number. Start with fewer, add one wallet at a time and watch the ✓ rate, *Pace* and the GPU %. With 8 or more wallets keep an eye on the temperature in the header during the first hour – heat protection switches wallets off if the device gets too hot.
 
 **Can I switch the screen off?**
-For **boost claims** yes – with ☾ **BG** (background mode) the app keeps running. For **mining** through the night better not: it depends on the device – in our tests Samsung tablets ended the app after 1–2.5 h with the screen fully off, even with *Unrestricted* battery (exit reason in the log). Short breaks of up to an hour worked fine with GPU assist. Instead keep the app in front with **⚙ → Dim screen while digging → Extreme −100 %**: the screen stays on but fully black with the lowest backlight, best on the charger. BG mode asks once for notifications and *no battery restrictions*; on Xiaomi/Redmi, Samsung and some other brands also allow *Autostart* / *Never sleeping apps* – the setup sheet shows where to find it. Don't swipe the app away in the recent-apps list.
+For **boost claims** yes – with **☾** (background mode) the app keeps running. For **mining** through the night better not: it depends on the device – in our tests Samsung tablets ended the app after 1–2.5 h with the screen fully off, even with *Unrestricted* battery (exit reason in the log). Short breaks of up to an hour worked fine with GPU assist. Instead keep the app in front with **⚙ → Dim screen while digging → Extreme −100 %**: the screen stays on but fully black with the lowest backlight, best on the charger. Background mode asks once for notifications and *no battery restrictions*; on Xiaomi/Redmi, Samsung and some other brands also allow *Autostart* / *Never sleeping apps* – the setup sheet shows where to find it. Don't swipe the app away in the recent-apps list.
 
 **The app keeps getting closed in the background – what can I do?**
-First tap ☾ **BG** in the header (or ⚙ → *Set up background mode*) and tick off the checklist: notifications, *no battery restrictions* and the manufacturer setting shown there (*Autostart*, *Never sleeping apps* …). If Android still ends the app, it is usually **memory**: every wallet runs its own engine and needs its own share of RAM, so 8–12 wallets on a phone with 3–4 GB can be too much while other apps are open. **Start fewer wallets** (e.g. 4 instead of 8) and close apps you don't need.
+First tap **☾** in the header (or ⚙ → *Set up background mode*) and tick off the checklist: notifications, *no battery restrictions*, the **Watcher** (starts the app again by itself) and the manufacturer setting shown there (*Autostart*, *Never sleeping apps* …). On Samsung, Nackl Digger may be missing from the *Never sleeping apps* list – then check that *App info → Battery* is set to *Unrestricted*, that is enough. If Android still ends the app, it is usually **memory**: every wallet runs its own engine and needs its own share of RAM, so 8–12 wallets on a phone with 3–4 GB can be too much while other apps are open. **Start fewer wallets** (e.g. 4 instead of 8) and close apps you don't need.
 **Most reliable alternative:** leave the app in front with **⚙ → Dim screen while digging → Extreme −100 %**. The screen stays on but is fully black with the lowest backlight, so Android treats the app as in use and doesn't end it – a tap lights it up again. Best on the charger. The log shows free memory every 10 minutes (*Memory: … MB free*), warns with *Memory LOW* when Android may start ending apps, and – on Android 11 and newer – tells you after a restart why Android ended the app.
 
 **What is Smart swap and when should I use it?**
@@ -231,7 +237,7 @@ Work through this list – most problems are solved by the first points:
 1. **Update** to the latest APK and **restart the phone** (frees memory, fresh network connection).
 2. **Start small:** 1–2 wallets first, add more only when they run well. Run ⚙ → *Performance test* and stay at or below the recommendation – without GPU assist about **4 wallets per device**.
 3. **Close other apps**, especially games, browsers with many tabs and other mining apps. Never run the same wallet in two apps or on two devices at the same time.
-4. **Keep the app in front**, best on the charger with **⚙ → Dim screen while digging → Extreme −100 %** – or set up ☾ **BG** completely (notifications, no battery restrictions, Autostart).
+4. **Keep the app in front**, best on the charger with **⚙ → Dim screen while digging → Extreme −100 %** – or set up **☾** completely (notifications, no battery restrictions, Watcher, Autostart).
 5. **Give it time:** wait **at least 30 minutes** before judging. The network has busy phases where every app gets little through; the app keeps retrying and claims payouts by itself.
 6. **Look at the header:** *Pace* far below 100 % (or many *429* in the log) → too many wallets for your connection; a hint *Device overloaded* → too many wallets for your device.
 7. Still stuck? Send the log (⚙ → *Save log to Downloads*) in the [Telegram group](https://t.me/nackldigger).
@@ -240,7 +246,7 @@ Work through this list – most problems are solved by the first points:
 Most likely the network is overloaded: the nodes accept the submission but cannot process it in time. This hits every mining app equally. In the header, *Ep* shows how many epochs of the last hour were credited – on tough network days 25–35 % is normal, on good days 60–80 %. Tap it to see how many sessions got through in the last 15 minutes, the last hour and today. The app keeps retrying, clears leftovers and claims payouts automatically – just keep digging. A premined session that had to be thrown away after a failure is not counted as a second failure.
 
 **When does NACKL arrive?**
-The contract pays an epoch when the same wallet gets its next session through (from the next-but-one epoch on), usually a few minutes later. If no further session follows (wallet switched off, failures), the app sends `get_reward` within the time window – for a wallet that is off about 6–11 min after its last session landed. Tip: before closing the app for the night, keep it open a few minutes longer or tap `get_reward` in each wallet sheet.
+The contract pays an epoch when the same wallet gets its next session through (from the next-but-one epoch on), usually a few minutes later. If no further session follows (wallet switched off, failures), the app sends `get_reward` within the time window (about half an hour) and repeats it until it ran – for a wallet that is off it starts about 6–11 min after its last session landed. Tip: before closing the app for the night, keep it open a few minutes longer or tap `get_reward` in each wallet sheet.
 
 **Do I have to pair again when payouts are missing?**
 Usually not. *Pair again* first checks whether your mining key is still valid on chain and tells you if it is. A new pairing is only needed if the key was replaced (for example by pairing the same wallet on another device).

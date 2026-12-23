@@ -1,0 +1,172 @@
+diff --git a/bee_miner/src/wasm/miner.rs b/bee_miner/src/wasm/miner.rs
+index cd8409e..505128d 100644
+--- a/bee_miner/src/wasm/miner.rs
++++ b/bee_miner/src/wasm/miner.rs
+@@ -18,6 +18,7 @@ use ackinacki_kit::contracts::traits::DecodeAccountData;
+ use ackinacki_kit::contracts::traits::SendMessage;
+ use ackinacki_kit::shared::traits::guarded::AsyncGuarded;
+ use ackinacki_kit::tvm_client::abi::CallSet;
++use ackinacki_kit::tvm_client::abi::FunctionHeader;
+ use ackinacki_kit::tvm_client::abi::Signer;
+ use ackinacki_kit::tvm_client::crypto::KeyPair;
+ use ackinacki_kit::tvm_client::net;
+@@ -29,6 +30,7 @@ use wasm_bindgen::prelude::*;
+ use crate::graphql::block::BlocksBlockchain;
+ use crate::graphql::GqlResponse;
+ use crate::wasm::delivery;
++use crate::wasm::delivery::DeliveryOk;
+ use crate::wasm::delivery::SubmitPolicy;
+ use crate::wasm::get_miner_events;
+ use crate::wasm::premine;
+@@ -45,6 +47,117 @@ use crate::wasm::MinerAccountData;
+ /// (the JS side gives `Miner.new` 90 s in total).
+ const NEW_CANCEL_DEADLINE_MS: u64 = 60_000;
+ 
++/// NeoRider patch 0008: `get_reward` is kept going for up to this long (two message lives).
++const REWARD_TOTAL_MS: u64 = 480_000;
++/// NeoRider patch 0008: first pause between two resends of `get_reward` (every resend also
++/// reads the account).
++const REWARD_RETRY_MIN_MS: u64 = 4_000;
++
++/// NeoRider patch 0008: `time` header of the last external message the miner contract ran
++/// (`_timestamp`, its replay protection: only messages with a higher `time` run).
++async fn read_replay_time(contract: &mvsystem::miner::contract::Miner) -> Result<u64, String> {
++    contract.fetch_account().await.map_err(|e| format!("Fetch miner account data ({e})"))?;
++    let Some(data) = contract.async_guarded(|account| account.data.clone()).await else {
++        return Err("Miner account has no data".to_string());
++    };
++    let value = contract
++        .decode_account_data(data)
++        .map_err(|e| format!("Decode miner account data ({e})"))?;
++    parse_time(value.get("_timestamp")).ok_or_else(|| "Miner account has no _timestamp".to_string())
++}
++
++/// ABI integers arrive as a decimal string, a 0x string or a JSON number.
++fn parse_time(v: Option<&serde_json::Value>) -> Option<u64> {
++    match v? {
++        serde_json::Value::Number(n) => n.as_u64(),
++        serde_json::Value::String(s) => match s.strip_prefix("0x") {
++            Some(hex) => u64::from_str_radix(hex, 16).ok(),
++            None => s.parse().ok(),
++        },
++        _ => None,
++    }
++}
++
++/// NeoRider patch 0008: sends `getReward` until the chain shows that it ran.
++///
++/// Upstream sent it through the reading context (10 s query timeout) while the node answers
++/// sends in 31-50 s, and a queued message (`DUPLICATE_MESSAGE`) is often dropped later without
++/// ever running. So the same message is resent like root and proof, and a fresh copy is signed
++/// after it expired.
++///
++/// The `time` header is the contract's last one + 1, i.e. older than any root / proof signed
++/// since then. If `getReward` runs first, a pending root or proof stays valid; if that one runs
++/// first, `getReward` is void. The contract's `_timestamp` also tells the two apart: exactly our
++/// `time` = it ran, higher = a newer message ran before it. All copies share that `time`, so at
++/// most one of them can run.
++async fn deliver_reward(
++    contract: &mvsystem::miner::contract::Miner,
++    send_contract: &mvsystem::miner::contract::Miner,
++    app_id: String,
++    keys: KeyPair,
++    policy: SubmitPolicy,
++    dropped: Rc<Cell<bool>>,
++) -> Result<(), String> {
++    let until = delivery::now_ms() + REWARD_TOTAL_MS;
++    let policy = SubmitPolicy {
++        retry_min_ms: policy.retry_min_ms.max(REWARD_RETRY_MIN_MS),
++        retry_max_ms: policy.retry_max_ms.max(REWARD_RETRY_MIN_MS),
++        ..policy
++    };
++    let time = read_replay_time(contract).await? + 1;
++    let mut round: u32 = 0;
++    loop {
++        round += 1;
++        let call_set = CallSet {
++            function_name: "getReward".to_string(),
++            header: Some(FunctionHeader { time: Some(time), ..Default::default() }),
++            input: Some(serde_json::json!(ParamsOfGetReward { app_id: app_id.clone() })),
++        };
++        let msg = send_contract
++            .prepare_message(Some(call_set), None, Signer::Keys { keys: keys.clone() })
++            .await
++            .map_err(|e| format!("Prepare `get reward` message ({e})"))?;
++        let result = delivery::deliver(
++            send_contract.context().clone(),
++            &msg,
++            "reward",
++            until,
++            0,
++            policy,
++            || async { Ok(read_replay_time(contract).await? >= time) },
++            &|_, _| {},
++            &|| dropped.get(),
++        )
++        .await;
++        let err = match result {
++            Ok(DeliveryOk::Sent) => return Ok(()),
++            Ok(DeliveryOk::ConfirmedOnChain) => None,
++            Err(e) => Some(e),
++        };
++        if dropped.get() {
++            return Err("Send `get reward` message (miner dropped)".to_string());
++        }
++        match read_replay_time(contract).await {
++            Ok(t) if t == time => return Ok(()),
++            Ok(t) if t > time => {
++                return Err("Send `get reward` message (superseded: a newer message ran first)"
++                    .to_string())
++            }
++            _ => {}
++        }
++        // `None`: seen on chain a moment ago, only this last read failed – look again.
++        let Some(err) = err else { continue };
++        let renew = (err.kind == "deadline" || err.kind == "expired")
++            && until.saturating_sub(delivery::now_ms()) > 20_000;
++        if !renew {
++            return Err(format!(
++                "Send `get reward` message (not run on chain, {round} round(s), {}: {})",
++                err.kind, err.message
++            ));
++        }
++    }
++}
++
+ #[wasm_bindgen]
+ pub struct Miner {
+     app_id: String,
+@@ -384,17 +497,23 @@ impl Miner {
+         js_sys::JSON::parse(&json).map_err(|_| JsError::new("Parse session state"))
+     }
+ 
++    /// NeoRider patch 0008: `get_reward` that resolves only once the chain shows that it ran,
++    /// see `deliver_reward`. A plain function returning a promise (not `async`), so the Miner is
++    /// not borrowed while the message is under way and can be freed at any time.
+     #[wasm_bindgen(js_name = get_reward)]
+-    pub async fn get_reward(&self) -> Result<(), JsError> {
+-        let _ = self
+-            .contract
+-            .get_reward(
+-                ParamsOfGetReward { app_id: self.app_id.clone() },
+-                Signer::Keys { keys: self.keys.clone() },
+-            )
+-            .await
+-            .map_err(|e| JsError::new(&format!("Send `get reward` message ({e})")))?;
+-        Ok(())
++    pub fn get_reward(&self) -> js_sys::Promise {
++        let contract = self.contract.clone();
++        let send_contract = self.send_contract.clone();
++        let app_id = self.app_id.clone();
++        let keys = self.keys.clone();
++        let policy = self.policy.get();
++        let dropped = self.dropped.clone();
++        wasm_bindgen_futures::future_to_promise(async move {
++            deliver_reward(&contract, &send_contract, app_id, keys, policy, dropped)
++                .await
++                .map(|()| JsValue::UNDEFINED)
++                .map_err(|e| JsValue::from(JsError::new(&e)))
++        })
+     }
+ 
+     #[wasm_bindgen(js_name = get_miner_data)]
